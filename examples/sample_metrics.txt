@@ -1,0 +1,51 @@
+# HELP llm_requests_total Total LLM requests handled.
+# TYPE llm_requests_total counter
+llm_requests_total{model="gpt-5.2",status="success"} 182340
+llm_requests_total{model="gpt-5.2",status="error"} 912
+llm_requests_total{model="gpt-5.2",status="blocked"} 147
+llm_requests_total{model="claude-sonnet-4.5",status="success"} 96412
+llm_requests_total{model="claude-sonnet-4.5",status="error"} 388
+llm_requests_total{model="claude-sonnet-4.5",status="blocked"} 59
+# HELP llm_request_duration_seconds End to end request latency in seconds.
+# TYPE llm_request_duration_seconds histogram
+llm_request_duration_seconds_bucket{model="gpt-5.2",le="0.25"} 40211
+llm_request_duration_seconds_bucket{model="gpt-5.2",le="0.5"} 90144
+llm_request_duration_seconds_bucket{model="gpt-5.2",le="1"} 140208
+llm_request_duration_seconds_bucket{model="gpt-5.2",le="2"} 168930
+llm_request_duration_seconds_bucket{model="gpt-5.2",le="4"} 179552
+llm_request_duration_seconds_bucket{model="gpt-5.2",le="8"} 182901
+llm_request_duration_seconds_bucket{model="gpt-5.2",le="16"} 183399
+llm_request_duration_seconds_bucket{model="gpt-5.2",le="32"} 183399
+llm_request_duration_seconds_bucket{model="gpt-5.2",le="+Inf"} 183399
+llm_request_duration_seconds_sum{model="gpt-5.2"} 201455.4
+llm_request_duration_seconds_count{model="gpt-5.2"} 183399
+# HELP llm_tokens_total Tokens processed.
+# TYPE llm_tokens_total counter
+llm_tokens_total{model="gpt-5.2",direction="input"} 51288400
+llm_tokens_total{model="gpt-5.2",direction="output"} 9102330
+llm_tokens_total{model="claude-sonnet-4.5",direction="input"} 30117550
+llm_tokens_total{model="claude-sonnet-4.5",direction="output"} 6011440
+# HELP llm_estimated_cost_usd_total Estimated spend in USD.
+# TYPE llm_estimated_cost_usd_total counter
+llm_estimated_cost_usd_total{model="gpt-5.2"} 412.87
+llm_estimated_cost_usd_total{model="claude-sonnet-4.5"} 233.41
+# HELP llm_errors_total Failed requests by error type.
+# TYPE llm_errors_total counter
+llm_errors_total{model="gpt-5.2",error_type="timeout"} 402
+llm_errors_total{model="gpt-5.2",error_type="provider_5xx"} 311
+llm_errors_total{model="gpt-5.2",error_type="rate_limited"} 156
+llm_errors_total{model="gpt-5.2",error_type="invalid_request"} 43
+llm_errors_total{model="claude-sonnet-4.5",error_type="timeout"} 190
+llm_errors_total{model="claude-sonnet-4.5",error_type="provider_5xx"} 121
+llm_errors_total{model="claude-sonnet-4.5",error_type="rate_limited"} 60
+llm_errors_total{model="claude-sonnet-4.5",error_type="invalid_request"} 17
+# HELP llm_guardrail_blocks_total Requests or responses blocked by a guardrail rule.
+# TYPE llm_guardrail_blocks_total counter
+llm_guardrail_blocks_total{model="gpt-5.2",rule="pii"} 88
+llm_guardrail_blocks_total{model="gpt-5.2",rule="blocklist"} 31
+llm_guardrail_blocks_total{model="gpt-5.2",rule="injection"} 19
+llm_guardrail_blocks_total{model="gpt-5.2",rule="length"} 9
+llm_guardrail_blocks_total{model="claude-sonnet-4.5",rule="pii"} 35
+llm_guardrail_blocks_total{model="claude-sonnet-4.5",rule="blocklist"} 14
+llm_guardrail_blocks_total{model="claude-sonnet-4.5",rule="injection"} 7
+llm_guardrail_blocks_total{model="claude-sonnet-4.5",rule="length"} 3

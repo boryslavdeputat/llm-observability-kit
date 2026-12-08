@@ -1,0 +1,44 @@
+groups:
+  - name: llm-service
+    interval: 30s
+    rules:
+      - alert: LLMHighErrorRate
+        expr: |
+          sum(rate(llm_requests_total{status="error"}[5m]))
+            / sum(rate(llm_requests_total[5m])) > 0.05
+        for: 5m
+        labels:
+          severity: page
+        annotations:
+          summary: "LLM error rate above 5 percent for 5 minutes"
+          description: "More than 5 percent of LLM requests are failing. Check llm_errors_total by error_type for the failing model."
+
+      - alert: LLMLatencySLOBurn
+        expr: |
+          histogram_quantile(0.95, sum by (le) (rate(llm_request_duration_seconds_bucket[10m]))) > 8
+        for: 10m
+        labels:
+          severity: page
+        annotations:
+          summary: "LLM p95 latency above the 8 second SLO for 10 minutes"
+          description: "p95 end to end latency is burning the latency SLO. Check provider status and output token lengths."
+
+      - alert: LLMCostSpike
+        expr: |
+          sum(increase(llm_estimated_cost_usd_total[1h])) > 100
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: "LLM estimated cost above 100 USD in the last hour"
+          description: "Hourly estimated LLM cost crossed the budget threshold. Check llm_tokens_total by model and direction for a runaway caller."
+
+      - alert: LLMGuardrailBlockSpike
+        expr: |
+          sum(rate(llm_guardrail_blocks_total[5m])) > 0.5
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Guardrail blocks spiking above 0.5 per second"
+          description: "Guardrails are blocking far more traffic than usual. Check llm_guardrail_blocks_total by rule; a pii or injection spike may mean an attack or a bad client release."
